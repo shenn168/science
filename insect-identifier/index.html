@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Insect Identifier | AI-Powered Bug Recognition</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="nature-background">
+        <div class="overlay"></div>
+        <div class="floating-elements">
+            <div class="element element-1">🐛</div>
+            <div class="element element-2">🦋</div>
+            <div class="element element-3">🐝</div>
+            <div class="element element-4">🐞</div>
+            <div class="element element-5">🦗</div>
+            <div class="element element-6">🍃</div>
+            <div class="element element-7">🌿</div>
+            <div class="element element-8">🪲</div>
+        </div>
+        <!-- Honeycomb Pattern -->
+        <div class="honeycomb-pattern"></div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-bug"></i>
+                </div>
+                <h1>Insect Identifier</h1>
+            </div>
+            <p class="tagline">Discover the fascinating world of insects with AI-powered recognition</p>
+            <div class="header-badges">
+                <span class="badge"><i class="fas fa-database"></i> 1M+ Species</span>
+                <span class="badge"><i class="fas fa-bolt"></i> Instant Results</span>
+                <span class="badge"><i class="fas fa-check-circle"></i> High Accuracy</span>
+            </div>
+        </header>
+
+        <!-- API Key Configuration -->
+        <section class="api-config-section" id="apiConfigSection">
+            <div class="api-config-card">
+                <div class="api-config-header">
+                    <i class="fas fa-key"></i>
+                    <h3>API Configuration</h3>
+                </div>
+                <p class="api-config-desc">Enter your Kindwise API key to enable insect identification. Get your free API key at <a href="https://www.kindwise.com/" target="_blank" rel="noopener">kindwise.com</a></p>
+                <div class="api-input-group">
+                    <input type="password" id="apiKeyInput" placeholder="Enter your Kindwise API key" autocomplete="off">
+                    <button class="toggle-visibility" id="toggleApiKey" title="Toggle visibility">
+                        <i class="fas fa-eye"></i>
+                    </button>
+                </div>
+                <div class="api-actions">
+                    <button class="save-api-btn" id="saveApiBtn">
+                        <i class="fas fa-save"></i> Save API Key
+                    </button>
+                    <label class="remember-key">
+                        <input type="checkbox" id="rememberKey" checked>
+                        <span>Remember API key (stored locally)</span>
+                    </label>
+                </div>
+                <div class="api-status" id="apiStatus">
+                    <i class="fas fa-circle"></i>
+                    <span>API key not configured</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Upload Section -->
+            <section class="upload-section">
+                <div class="upload-card">
+                    <div class="upload-area" id="uploadArea">
+                        <div class="upload-icon">
+                            <i class="fas fa-camera"></i>
+                            <div class="upload-icon-bug">
+                                <i class="fas fa-bug"></i>
+                            </div>
+                        </div>
+                        <h3>Upload Insect Image</h3>
+                        <p>Drag & drop your image here or click to browse</p>
+                        <p class="file-types">Supports: JPG, JPEG, PNG, WEBP</p>
+                        <input type="file" id="fileInput" accept="image/jpeg,image/jpg,image/png,image/webp" hidden>
+                        <button class="browse-btn" id="browseBtn">
+                            <i class="fas fa-folder-open"></i> Browse Files
+                        </button>
+                    </div>
+
+                    <!-- Image Preview -->
+                    <div class="preview-area" id="previewArea" style="display: none;">
+                        <div class="preview-header">
+                            <h3><i class="fas fa-image"></i> Image Preview</h3>
+                            <button class="clear-btn" id="clearBtn">
+                                <i class="fas fa-times"></i> Clear
+                            </button>
+                        </div>
+                        <div class="preview-image-container">
+                            <img id="previewImage" src="" alt="Insect preview">
+                        </div>
+                        <button class="identify-btn" id="identifyBtn">
+                            <i class="fas fa-search"></i> Identify Insect
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Results Section -->
+            <section class="results-section" id="resultsSection" style="display: none;">
+                <div class="results-card">
+                    <div class="results-header">
+                        <h2><i class="fas fa-bug"></i> Identification Results</h2>
+                    </div>
+
+                    <!-- Loading State -->
+                    <div class="loading-state" id="loadingState" style="display: none;">
+                        <div class="loading-spinner">
+                            <div class="spinner">
+                                <i class="fas fa-bug"></i>
+                            </div>
+                        </div>
+                        <p>Analyzing your image...</p>
+                        <p class="loading-subtext">Our AI is examining body structure, wings, antennae, and markings</p>
+                    </div>
+
+                    <!-- Results Content -->
+                    <div class="results-content" id="resultsContent" style="display: none;">
+                        <!-- Primary Result -->
+                        <div class="primary-result">
+                            <div class="insect-image-result" id="insectImageResult">
+                                <i class="fas fa-bug"></i>
+                            </div>
+                            <div class="insect-info">
+                                <h3 id="insectName">Loading...</h3>
+                                <p class="scientific-name" id="scientificName"></p>
+                            </div>
+                        </div>
+
+                        <!-- Confidence Meter -->
+                        <div class="confidence-section">
+                            <h4><i class="fas fa-chart-bar"></i> Confidence Level</h4>
+                            <div class="confidence-meter">
+                                <div class="confidence-bar" id="confidenceBar"></div>
+                            </div>
+                            <p class="confidence-value" id="confidenceValue">0%</p>
+                        </div>
+
+                        <!-- Taxonomy Info -->
+                        <div class="taxonomy-info" id="taxonomyInfo">
+                            <h4><i class="fas fa-sitemap"></i> Taxonomy</h4>
+                            <div class="taxonomy-grid" id="taxonomyGrid">
+                                <!-- Dynamic content will be inserted here -->
+                            </div>
+                        </div>
+
+                        <!-- Description -->
+                        <div class="insect-description" id="insectDescription" style="display: none;">
+                            <h4><i class="fas fa-book-open"></i> About This Insect</h4>
+                            <p id="descriptionText"></p>
+                        </div>
+
+                        <!-- Similar Images -->
+                        <div class="similar-images" id="similarImages" style="display: none;">
+                            <h4><i class="fas fa-images"></i> Reference Images</h4>
+                            <div class="similar-images-grid" id="similarImagesGrid">
+                                <!-- Dynamic content will be inserted here -->
+                            </div>
+                        </div>
+
+                        <!-- Alternative Matches -->
+                        <div class="alternative-matches" id="alternativeMatches" style="display: none;">
+                            <h4><i class="fas fa-list"></i> Other Possible Matches</h4>
+                            <ul class="matches-list" id="matchesList">
+                                <!-- Dynamic content will be inserted here -->
+                            </ul>
+                        </div>
+
+                        <!-- API Source -->
+                        <div class="api-source">
+                            <p><i class="fas fa-database"></i> Powered by: <span id="apiSource">Kindwise Insect ID API</span></p>
+                        </div>
+                    </div>
+
+                    <!-- Error State -->
+                    <div class="error-state" id="errorState" style="display: none;">
+                        <div class="error-icon">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <h3>Identification Failed</h3>
+                        <p id="errorMessage">Unable to identify the insect. Please try another image.</p>
+                        <button class="retry-btn" id="retryBtn">
+                            <i class="fas fa-redo"></i> Try Again
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Features Section -->
+        <section class="features-section">
+            <h2>How It Works</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-key"></i>
+                    </div>
+                    <h3>Configure API</h3>
+                    <p>Enter your free Kindwise API key to enable identification</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-camera"></i>
+                    </div>
+                    <h3>Capture Image</h3>
+                    <p>Take or upload a clear photo of the insect you want to identify</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-microchip"></i>
+                    </div>
+                    <h3>AI Analysis</h3>
+                    <p>Advanced AI analyzes body structure, wings, colors, and patterns</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-check-double"></i>
+                    </div>
+                    <h3>Get Results</h3>
+                    <p>Receive accurate identification with taxonomy and confidence scores</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Insect Facts Section -->
+        <section class="facts-section">
+            <h2><i class="fas fa-lightbulb"></i> Did You Know?</h2>
+            <div class="facts-grid">
+                <div class="fact-card">
+                    <div class="fact-number">1M+</div>
+                    <p>Known insect species on Earth</p>
+                </div>
+                <div class="fact-card">
+                    <div class="fact-number">80%</div>
+                    <p>Of all animal species are insects</p>
+                </div>
+                <div class="fact-card">
+                    <div class="fact-number">10Q</div>
+                    <p>Quintillion insects alive at any time</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <i class="fas fa-bug"></i>
+                    <span>Insect Identifier</span>
+                </div>
+                <p>&copy; 2026 Insect Identifier. Powered by <a href="https://www.kindwise.com/" target="_blank" rel="noopener">Kindwise API</a></p>
+                <p class="disclaimer">Results may vary based on image quality and insect visibility.</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <i class="fas fa-info-circle"></i>
+        <span id="toastMessage">Message</span>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
